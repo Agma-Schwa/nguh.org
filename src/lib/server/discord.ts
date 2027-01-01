@@ -1,5 +1,5 @@
 
-import {auth} from './auth';
+import {auth} from './auth.js';
 import {error, redirect, type RequestEvent} from '@sveltejs/kit';
 
 type DiscordReturnPath = '/ccc/vote' | '/meet' | `/meet/${string}`;

@@ -1,7 +1,7 @@
 import { error, fail, type RequestEvent } from '@sveltejs/kit';
 import { IsMeetingHost, NormalizeMeetingID, RedirectToMeeting } from '#lib/server/jitsi.js';
 import type { Actions, PageServerLoad } from './$types';
-import { RequireDiscordAccount } from '../../discord';
+import { RequireDiscordAccount } from '#lib/server/discord.js';
 
 async function RequireMeetingHost(event: RequestEvent) {
     const account = await RequireDiscordAccount(event, '/meet');

@@ -8,7 +8,7 @@ declare global {
         // interface Error {}
         interface Locals {
             db: Database;
-            user: typeof import('./auth').auth.$Infer.Session.user | null;
+            user: typeof import('#lib/server/auth.js').auth.$Infer.Session.user | null;
             language_pages: readonly LanguagePage[];
             ccc_submissions: readonly string[];
         }

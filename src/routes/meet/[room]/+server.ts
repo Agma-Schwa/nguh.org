@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import { JITSI_DOMAIN } from '$app/env/private';
 import { NormalizeMeetingID, RedirectToMeeting } from '#lib/server/jitsi.js';
 import type { RequestHandler } from './$types';
-import { RequireDiscordAccount } from '../../../discord';
+import { RequireDiscordAccount } from '#lib/server/discord.js';
 
 async function RoomExists(room: string): Promise<boolean> {
     const url = new URL('http://127.0.0.1:5280/room-size');

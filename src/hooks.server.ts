@@ -2,8 +2,8 @@ import { building } from '$app/env';
 import type {LanguagePage} from '#lib/js/types.js';
 
 import * as fs from 'node:fs';
-import {db} from './database';
-import {auth, migrateAuth} from './auth';
+import {db} from '#lib/server/database.js';
+import {auth, migrateAuth} from '#lib/server/auth.js';
 import {svelteKitHandler} from 'better-auth/svelte-kit';
 import {sequence, type Handle} from '@sveltejs/kit/hooks';
 

@@ -2,7 +2,7 @@ import {type Actions, redirect, type RequestEvent} from '@sveltejs/kit';
 import type {PageServerLoad, PageServerLoadEvent} from './$types';
 import {error} from '@sveltejs/kit';
 import {CCC_FORM_ENABLED, DISCORD_ADMIN_ID} from '$app/env/private';
-import { RequireDiscordAccount } from '../../../discord';
+import { RequireDiscordAccount } from '#lib/server/discord.js';
 
 export const prerender = false;
 

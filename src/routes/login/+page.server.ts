@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { Actions } from './$types';
-import { auth } from '../../auth';
-import { StartDiscordSignIn } from '../../discord';
+import { auth } from '#lib/server/auth.js';
+import { StartDiscordSignIn } from '#lib/server/discord.js';
 
 export const actions: Actions = {
     login: async ({ request, url }) => {

@@ -3,7 +3,7 @@ import { getRequestEvent } from '$app/server';
 import { betterAuth } from 'better-auth';
 import { getMigrations } from 'better-auth/db/migration';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
-import { db } from './database';
+import { db } from './database.js';
 
 export const auth = betterAuth({
     database: db,
