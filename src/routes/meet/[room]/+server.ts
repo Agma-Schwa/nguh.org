@@ -1,4 +1,4 @@
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import { JITSI_DOMAIN } from '$app/env/private';
 import { NormalizeMeetingID, RedirectToMeeting } from '#lib/server/jitsi.js';
 import type { RequestHandler } from './$types';
@@ -28,7 +28,7 @@ export const GET: RequestHandler = async (event) => {
     if (!room) error(400, 'Invalid room name');
 
     const { session, user } = await RequireDiscordAccount(event, `/meet/${room}`);
-    if (!(await RoomExists(room))) error(404, `No meeting room with name ${room}`);
+    if (!(await RoomExists(room))) redirect(303, '/meet');
 
     return RedirectToMeeting(event, room, session.accountId, user);
 };
