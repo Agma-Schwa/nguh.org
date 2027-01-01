@@ -44,6 +44,7 @@
 		"@humanspeak/svelte-virtual-list": "^0.5.16",
 		"better-auth": "^1.7.32",
 		"dexie": "^4.4.7",
+		"jose": "^6.3.1",
 		"katex": "^0.19.8",
 		"lru-cache": "^11.6.9"
 	}

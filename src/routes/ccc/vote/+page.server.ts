@@ -1,8 +1,8 @@
 import {type Actions, redirect, type RequestEvent} from '@sveltejs/kit';
 import type {PageServerLoad, PageServerLoadEvent} from './$types';
 import {error} from '@sveltejs/kit';
-import {auth} from '../../../auth';
 import {CCC_FORM_ENABLED, DISCORD_ADMIN_ID} from '$app/env/private';
+import { GetDiscordIDOrRedirectToLoginPage } from '../../../discord';
 
 export const prerender = false;
 
@@ -17,19 +17,11 @@ interface Vote {
 }
 
 async function CheckAccess(event: PageServerLoadEvent | RequestEvent): Promise<string> {
-    const accounts = event.locals.user ? await auth.api.listUserAccounts({
-        request: event.request, 
-        headers: event.request.headers, 
-        asResponse: false
-    }) : [];
-
-    const discordId = accounts.find(account => account.providerId === 'discord')?.accountId;
+    const discordId = await GetDiscordIDOrRedirectToLoginPage(event);
     if (CCC_FORM_ENABLED !== 'TRUE' && discordId !== DISCORD_ADMIN_ID) error(
         403,
         'Forbidden\nThe voting form is currently disabled.'
     )
-
-    if (!discordId) redirect(303, "/login")
     return discordId
 }
 
@@ -79,12 +71,13 @@ export const actions: Actions = {
     }
 }
 
-export const load: PageServerLoad = async (event) => {
+export const load: PageServerLoad = async (event: PageServerLoadEvent) => {
     const user = await CheckAccess(event)
-
     const vote = event.locals.db.query<Vote, [string]>(
         'SELECT * FROM votes WHERE id = ?;'
     ).get(user) ?? undefined;
-
-    return {vote, langs: event.locals.ccc_submissions}
+    return {
+        vote,
+        langs: event.locals.ccc_submissions
+    }
 };
