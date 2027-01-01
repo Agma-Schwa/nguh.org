@@ -2,7 +2,7 @@ import {type Actions, redirect, type RequestEvent} from '@sveltejs/kit';
 import type {PageServerLoad, PageServerLoadEvent} from './$types';
 import {error} from '@sveltejs/kit';
 import {CCC_FORM_ENABLED, DISCORD_ADMIN_ID} from '$app/env/private';
-import { GetDiscordIDOrRedirectToLoginPage } from '../../../discord';
+import { RequireDiscordAccount } from '../../../discord';
 
 export const prerender = false;
 
@@ -17,7 +17,8 @@ interface Vote {
 }
 
 async function CheckAccess(event: PageServerLoadEvent | RequestEvent): Promise<string> {
-    const discordId = await GetDiscordIDOrRedirectToLoginPage(event);
+    const { session } = await RequireDiscordAccount(event, '/ccc/vote');
+    const discordId = session.accountId;
     if (CCC_FORM_ENABLED !== 'TRUE' && discordId !== DISCORD_ADMIN_ID) error(
         403,
         'Forbidden\nThe voting form is currently disabled.'

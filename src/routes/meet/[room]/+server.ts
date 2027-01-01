@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { SignJWT } from 'jose';
-import { GetDiscordSessionOrRedirectToLoginPage } from '../../../discord';
+import { RequireDiscordAccount } from '../../../discord';
 import {
     JITSI_DOMAIN,
     JITSI_APP_ID,
@@ -18,12 +18,11 @@ const hosts = new Set(
 );
 
 export const GET: RequestHandler = async (event) => {
-    // Check that the user is logged in.
-    const { session, user } = await GetDiscordSessionOrRedirectToLoginPage(event);
-
     // Check that the room name is valid.
     const room = event.params.room.toLowerCase();
     if (!/^[a-z0-9-]{1,100}$/.test(room)) error(400, 'Invalid room name');
+
+    const { session, user } = await RequireDiscordAccount(event, `/meet/${room}`);
 
     // Create a token.
     const token = await new SignJWT({

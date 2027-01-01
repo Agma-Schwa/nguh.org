@@ -13,7 +13,7 @@
         <p>
             Press the button below to sign in with Discord.
         </p>
-        <form method='POST' action='?/login'>
+        <form method='POST' action={`?/login&${new URLSearchParams({ returnTo: page.url.searchParams.get('returnTo') ?? '' })}`}>
             <div class='inline-block'>
                 <button>Sign in with Discord</button>
             </div>

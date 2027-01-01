@@ -1,16 +1,14 @@
-import { error, redirect } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 import type { Actions } from './$types';
 import { auth } from '../../auth';
+import { StartDiscordSignIn } from '../../discord';
 
 export const actions: Actions = {
-    login: async ({ request }) => {
-        const { url } = await auth.api.signInSocial({
-            request,
-            asResponse: false,
-            body: { provider: 'discord', callbackURL: '/login', errorCallbackURL: '/login' }
-        });
-        if (!url) error(502, 'Could not start Discord sign-in');
-        redirect(303, url, { external: ['https://discord.com'] });
+    login: async ({ request, url }) => {
+        const returnTo = url.searchParams.get('returnTo');
+        if (returnTo === '/ccc/vote') return StartDiscordSignIn(request, returnTo);
+        const room = returnTo?.match(/^\/meet\/([a-z0-9-]{1,100})$/)?.[1];
+        return StartDiscordSignIn(request, room ? `/meet/${room}` : undefined);
     },
     logout: async ({ request }) => {
         await auth.api.signOut({ request, headers: request.headers, asResponse: false });
