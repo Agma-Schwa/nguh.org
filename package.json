@@ -11,39 +11,40 @@
 		"format": "prettier --write ."
 	},
 	"devDependencies": {
-		"@fontsource/fira-mono": "^5.3.0",
+		"@fontsource/fira-mono": "^6.0.2",
 		"@neoconfetti/svelte": "^2.2.2",
-		"@sveltejs/adapter-auto": "^8.0.1",
-		"@sveltejs/adapter-node": "^6.0.4",
-		"@sveltejs/kit": "^3.3.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@sveltejs/adapter-auto": "^10.0.0",
+		"@sveltejs/adapter-node": "^6.0.9",
+		"@sveltejs/kit": "^3.7.1",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@tailwindcss/vite": "^4.3.5",
-		"@types/bun": "^1.4.4",
+		"@types/bun": "^1.5.0",
 		"@types/cookie": "^1.0.0",
-		"@types/node": "^26.6.6",
-		"postcss": "^8.5.33",
-		"prettier": "^3.10.1",
-		"prettier-plugin-svelte": "^4.1.1",
-		"svelte": "^5.57.3",
+		"@types/node": "^26.6.12",
+		"postcss": "^8.5.35",
+		"prettier": "^3.10.3",
+		"prettier-plugin-svelte": "^4.2.0",
+		"svelte": "^5.64.0",
 		"svelte-body": "^2.0.0",
-		"svelte-check": "^4.7.8",
+		"svelte-check": "^4.8.2",
 		"svelte-preprocess-import-assets": "^1.1.1",
 		"tailwindcss": "^4.3.5",
 		"tslib": "^2.9.1",
-		"typescript": "^6.0.3",
-		"vite": "^8.3.8"
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6"
 	},
 	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@humanspeak/svelte-markdown": "^2.3.0",
-		"@humanspeak/svelte-virtual-list": "^0.5.15",
-		"better-auth": "^1.7.25",
+		"@humanspeak/svelte-markdown": "^2.5.1",
+		"@humanspeak/svelte-virtual-list": "^0.5.16",
+		"better-auth": "^1.7.32",
 		"dexie": "^4.4.7",
-		"katex": "^0.19.1",
-		"lru-cache": "^11.5.3"
+		"katex": "^0.19.8",
+		"lru-cache": "^11.6.9"
 	}
 }

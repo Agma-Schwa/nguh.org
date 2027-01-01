@@ -108,7 +108,7 @@
             {#each slides as _, i}
                 <button
                     type="button"
-                    class:active={i === 0}
+                    class={{ active: i === 0 }}
                     aria-current={i === 0 ? 'true' : undefined}
                     aria-label="Show slide {i + 1}"
                     onclick={() => JumpToSlide(i)}

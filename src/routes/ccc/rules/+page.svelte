@@ -1,5 +1,5 @@
 <script lang="ts">
-    import {page} from "$app/state";
+    import type { PageProps } from './$types';
     import Page from "#lib/components/Page.svelte";
     import Stripe from "#lib/components/Stripe.svelte";
     import SvelteMarkdown, { type MarkedExtension } from "@humanspeak/svelte-markdown";
@@ -10,7 +10,10 @@
         FootnoteRef,
         FootnoteSection,
         AlertRenderer,
+        type AlertType,
     } from '@humanspeak/svelte-markdown/extensions'
+
+    let { data }: PageProps = $props();
 
     const renderers : any = {
         alert: AlertRenderer,
@@ -64,7 +67,7 @@
         }]
     }
 
-    const toc = $derived(page.data.rules
+    const toc = $derived(data.rules
         .split('\n')
         .filter(line => /^#{3}\s+/.test(line))
         .map(line => {
@@ -80,7 +83,7 @@
 
     const CIRCUS_NUMBER = "5";
     const text = $derived(
-        page.data.rules
+        data.rules
             .replaceAll("&nbsp;", "\u00a0")
             .replaceAll("%N", CIRCUS_NUMBER)
     )
@@ -126,7 +129,7 @@
         options={{headerIds: true}}
         extensions={[footnoteExtension, markedAlert(), detailsExtension]} {renderers}
     >
-    {#snippet alert(props)}
+    {#snippet alert(props: { alertType: AlertType; text: string })}
         <div class="border-2 border-(--accentcolour) bg-(--accentlighter) mb-2">
             {#if props.alertType == "important"}
                 <p class="bg-(--accentlight)  p-2">

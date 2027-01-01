@@ -34,7 +34,7 @@
                 error instanceof UserError ||
                 !include_stack_trace
             }
-                {@const message = (
+                {const message = $derived(
                     typeof error === 'object' && 'message' in error
                     ? error.message
                     : error

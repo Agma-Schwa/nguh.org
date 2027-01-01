@@ -3,11 +3,12 @@
     import Stripe from "#lib/components/Stripe.svelte";
     import Backdrop from "#lib/components/Backdrop.svelte";
     import { style } from 'svelte-body';
+    import { fromAction } from 'svelte/attachments';
 
     const first_page = '/static/comic/1/1-en.png'
 </script>
 
-<svelte:body use:style={'background-color: var(--body-background-colour);'} />
+<svelte:body {@attach fromAction(style, () => 'background-color: var(--body-background-colour);')} />
 <svelte:head>
     <!-- Due to a bug in the import assets plugin, we have to make first_page a variable. -->
     <link rel="preload" as="image" href={first_page}>

@@ -89,7 +89,7 @@
             <h3 class="mb-8">Join the Discord Server</h3>
             <div class="flex items-center justify-center">
                 <iframe src="https://discord.com/widget?id=697450809390268467&theme=dark" width="350" height="500"
-                    class="mx-auto max-w-full border-0" allowtransparency="true" title="Discord Widget" frameborder="0"
+                    class="mx-auto max-w-full border-0" title="Discord Widget"
                     sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
                 </iframe>
             </div>

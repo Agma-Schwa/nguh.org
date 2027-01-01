@@ -1,5 +1,6 @@
 <script>
     import { style } from 'svelte-body';
+    import { fromAction } from 'svelte/attachments';
 
     import Stripe from "#lib/components/Stripe.svelte";
     import Page from "#lib/components/Page.svelte";
@@ -25,7 +26,7 @@
 <Page name="Meet the Characters" />
 
 <Backdrop image="/static/comic/1/0-en.png" />
-<svelte:body use:style={'background-color: var(--body-background-colour);'} />
+<svelte:body {@attach fromAction(style, () => 'background-color: var(--body-background-colour);')} />
 
 <Stripe>Characters</Stripe>
 <section>

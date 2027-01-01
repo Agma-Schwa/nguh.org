@@ -3,11 +3,12 @@
     import NavButtons from "#lib/components/comic/NavButtons.svelte";
     import Backdrop from "#lib/components/Backdrop.svelte";
     import { style } from 'svelte-body';
+    import { fromAction } from 'svelte/attachments';
 
     let { data } = $props();
 </script>
 
-<svelte:body use:style={'--body-background-colour: transparent !important; --main-shadow: none !important;'} />
+<svelte:body {@attach fromAction(style, () => '--body-background-colour: transparent !important; --main-shadow: none !important;')} />
 
 <svelte:head>
     {#if data.page !== 0}

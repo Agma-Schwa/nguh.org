@@ -45,7 +45,7 @@
         If you have questions, please contact Ætérnal on the Agma Schwa Discord server.
     </p>
 
-    <form method="POST" id="submit-form" class="flex w-[min(100%,40rem)] items-center" use:enhance={() => ShowDialog}>
+    <form method="POST" id="submit-form" class="flex w-[min(100%,40rem)] items-center" {@attach enhance(() => ShowDialog)}>
         {#each [1, 2, 3, 4, 5, 6] as entry}
             <label class="grid min-h-11 w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
                 Top {entry}:

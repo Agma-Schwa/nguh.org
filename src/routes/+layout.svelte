@@ -18,12 +18,8 @@
     import ErrorDialogInstance from '#lib/components/dialog/ErrorDialogInstance.svelte';
     import ConfirmDialogInstance from '#lib/components/dialog/ConfirmDialogInstance.svelte';
 
-    let image_preview: ImagePreview
+    let image_preview: HTMLElement
     let image_preview_container: HTMLElement
-
-    interface ImagePreview extends HTMLElement {
-        cloned_preview?: Node
-    }
 
     interface Props {
         data: LayoutData;
@@ -32,11 +28,11 @@
 
     let { data, children }: Props = $props();
 
-    function OpenImagePreview() {
+    function OpenImagePreview(this: HTMLImageElement) {
         let instance = this
         if (window.getComputedStyle(this).getPropertyValue('opacity') === '0') {
-            for (let node of this.parentNode.children) {
-                if (node.tagName === 'IMG' && window.getComputedStyle(node).getPropertyValue('opacity') !== '0') {
+            for (let node of this.parentElement?.children ?? []) {
+                if (node instanceof HTMLImageElement && window.getComputedStyle(node).getPropertyValue('opacity') !== '0') {
                     instance = node
                     break
                 }
@@ -45,15 +41,15 @@
         }
 
         image_preview.style.display = 'flex'
-        image_preview.cloned_preview = instance.cloneNode(false)
-        image_preview.cloned_preview["style"].margin = '0'
-        image_preview.cloned_preview["style"].padding = '0'
-        image_preview.cloned_preview["style"].maxWidth = image_preview.cloned_preview["style"].maxHeight = '100%'
-        image_preview.cloned_preview["style"].height = image_preview.cloned_preview["style"].width = 'auto'
-        image_preview.cloned_preview["style"].objectFit = 'contain'
-        image_preview.cloned_preview["style"].zIndex = '9999'
+        const preview = instance.cloneNode(false) as HTMLImageElement
+        preview.style.margin = '0'
+        preview.style.padding = '0'
+        preview.style.maxWidth = preview.style.maxHeight = '100%'
+        preview.style.height = preview.style.width = 'auto'
+        preview.style.objectFit = 'contain'
+        preview.style.zIndex = '9999'
 
-        image_preview_container.appendChild(image_preview.cloned_preview)
+        image_preview_container.appendChild(preview)
     }
 
     function CloseImagePreview() {

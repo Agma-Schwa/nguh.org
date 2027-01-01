@@ -11,6 +11,7 @@
 		"strict": true,
 		"types": ["$app/types", "node", "bun"]
 	},
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }],
 	"include": ["src", "vite.config.ts"],
 	"exclude": ["src/service-worker"]
 }
