@@ -6,7 +6,7 @@ import { StartDiscordSignIn } from '../../discord';
 export const actions: Actions = {
     login: async ({ request, url }) => {
         const returnTo = url.searchParams.get('returnTo');
-        if (returnTo === '/ccc/vote') return StartDiscordSignIn(request, returnTo);
+        if (returnTo === '/ccc/vote' || returnTo === '/meet') return StartDiscordSignIn(request, returnTo);
         const room = returnTo?.match(/^\/meet\/([a-z0-9-]{1,100})$/)?.[1];
         return StartDiscordSignIn(request, room ? `/meet/${room}` : undefined);
     },

@@ -1,58 +1,34 @@
 import { error } from '@sveltejs/kit';
+import { JITSI_DOMAIN } from '$app/env/private';
+import { NormalizeMeetingID, RedirectToMeeting } from '#lib/server/jitsi.js';
 import type { RequestHandler } from './$types';
-import { SignJWT } from 'jose';
 import { RequireDiscordAccount } from '../../../discord';
-import {
-    JITSI_DOMAIN,
-    JITSI_APP_ID,
-    JITSI_APP_SECRET,
-    JITSI_HOST_DISCORD_IDS
-} from '$app/env/private';
 
-const secret = new TextEncoder().encode(JITSI_APP_SECRET);
-const hosts = new Set(
-    JITSI_HOST_DISCORD_IDS
-        .split(',')
-        .map(id => id.trim())
-        .filter(Boolean)
-);
+async function RoomExists(room: string): Promise<boolean> {
+    const url = new URL('http://127.0.0.1:5280/room-size');
+    url.searchParams.set('room', room);
+    url.searchParams.set('domain', JITSI_DOMAIN);
+
+    const response = await fetch(url, {
+        headers: {
+            Host: JITSI_DOMAIN
+        },
+        signal: AbortSignal.timeout(3000)
+    }).catch(() => {
+        error(503, 'Meeting server unavailable');
+    });
+
+    if (response.status === 404) return false;
+    if (!response.ok) error(503, 'Unable to check meeting status');
+    return true;
+}
 
 export const GET: RequestHandler = async (event) => {
-    // Check that the room name is valid.
-    const room = event.params.room.toLowerCase();
-    if (!/^[a-z0-9-]{1,100}$/.test(room)) error(400, 'Invalid room name');
+    const room = NormalizeMeetingID(event.params.room);
+    if (!room) error(400, 'Invalid room name');
 
     const { session, user } = await RequireDiscordAccount(event, `/meet/${room}`);
+    if (!(await RoomExists(room))) error(404, `No meeting room with name ${room}`);
 
-    // Create a token.
-    const token = await new SignJWT({
-        room,
-        context: {
-            user: {
-                id: session.accountId,
-                name: user.name,
-                avatar: user.image ?? '',
-                affiliation: hosts.has(session.accountId) ? 'owner' : 'member'
-            }
-        }
-    })
-        .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
-        .setIssuer(JITSI_APP_ID)
-        .setAudience(JITSI_APP_ID)
-        .setSubject(JITSI_DOMAIN)
-        .setIssuedAt()
-        .setExpirationTime('10m')
-        .sign(secret);
-
-    // Redirect to jitsi.
-    const url = new URL(`/${room}`, `https://${JITSI_DOMAIN}`);
-    url.searchParams.set('jwt', token);
-    return new Response(null, {
-        status: 303,
-        headers: {
-            Location: url.toString(),
-            'Cache-Control': 'no-store',
-            'Referrer-Policy': 'no-referrer'
-        }
-    });
+    return RedirectToMeeting(event, room, session.accountId, user);
 };

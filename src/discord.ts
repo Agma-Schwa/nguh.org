@@ -2,7 +2,7 @@
 import {auth} from './auth';
 import {error, redirect, type RequestEvent} from '@sveltejs/kit';
 
-type DiscordReturnPath = '/ccc/vote' | `/meet/${string}`;
+type DiscordReturnPath = '/ccc/vote' | '/meet' | `/meet/${string}`;
 
 function LoginPath(returnTo?: DiscordReturnPath) {
     return returnTo ? `/login?${new URLSearchParams({ returnTo })}` : '/login';
